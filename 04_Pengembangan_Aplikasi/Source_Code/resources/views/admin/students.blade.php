@@ -1,0 +1,18 @@
+@extends('layouts.dashboard')
+@section('title','Mahasiswa')
+@section('content')
+<div class="page-head"><div><h1>Data Mahasiswa</h1><p>Kelola akun mahasiswa kampus Anda.</p></div><button class="btn btn-primary" data-modal="m-add"><i class="bi bi-person-plus"></i> Tambah Mahasiswa</button></div>
+<form class="card card-body filter-bar mb-3" method="get"><div class="form-group" style="flex:3"><div class="input-icon"><i class="bi bi-search"></i><input class="form-control" name="q" value="{{ request('q') }}" placeholder="Nama, NIM, atau email"></div></div>
+<div class="form-group"><select class="form-select" name="status"><option value="">Semua status</option><option value="1" @selected(request('status')==='1')>Aktif</option><option value="0" @selected(request('status')==='0')>Nonaktif</option></select></div><button class="btn btn-primary">Cari</button></form>
+<div class="card"><div class="table-wrap"><table class="table"><thead><tr><th>Mahasiswa</th><th>NIM</th><th>Prodi</th><th>Pendaftaran</th><th>Status</th><th></th></tr></thead><tbody>
+@forelse($students as $s)<tr><td><div class="t-title">{{ $s->name }}</div><div class="t-sub">{{ $s->email }}</div></td><td>{{ $s->nim }}</td><td>{{ $s->study_program ?: '-' }}</td><td>{{ $s->reg_count }}</td><td><x-badge :status="$s->is_active ? 'aktif':'nonaktif'"/></td>
+<td class="actions"><button class="btn btn-outline btn-sm" data-modal="m-e{{ $s->id }}"><i class="bi bi-pencil"></i></button>
+<form method="post" action="{{ route('admin.students.toggle',$s) }}">@csrf<button class="btn btn-sm {{ $s->is_active ? 'btn-soft-danger':'btn-soft-success' }}" data-confirm="{{ $s->is_active ? 'Nonaktifkan' : 'Aktifkan' }} akun {{ $s->name }}?">{{ $s->is_active ? 'Nonaktifkan':'Aktifkan' }}</button></form></td></tr>
+<div class="modal-bg" id="m-e{{ $s->id }}"><div class="modal"><form method="post" action="{{ route('admin.students.update',$s) }}">@csrf @method('PUT')<div class="modal-head"><h3 class="mb-0">Edit Mahasiswa</h3></div><div class="modal-body">
+<x-field name="name" label="Nama" :value="$s->name" required/><div class="form-row"><x-field name="nim" label="NIM" :value="$s->nim" required/><x-field name="study_program" label="Prodi" :value="$s->study_program"/></div><x-field name="email" label="Email" type="email" :value="$s->email" required/><x-field name="phone" label="Telepon" :value="$s->phone"/><x-field name="password" label="Kata sandi baru (opsional)" type="password"/></div>
+<div class="modal-foot"><button type="button" class="btn btn-outline" data-close>Batal</button><button class="btn btn-primary">Simpan</button></div></form></div></div>
+@empty<tr><td colspan="6"><x-empty icon="bi-mortarboard" text="Belum ada mahasiswa."/></td></tr>@endforelse</tbody></table></div>{{ $students->links() }}</div>
+<div class="modal-bg {{ session('open_modal') || ($errors->any() && old('username')) ? 'open' : '' }}" id="m-add"><div class="modal"><form method="post" action="{{ route('admin.students.store') }}">@csrf<div class="modal-head"><h3 class="mb-0">Tambah Mahasiswa</h3></div><div class="modal-body">
+<x-field name="name" label="Nama" required/><div class="form-row"><x-field name="nim" label="NIM" required/><x-field name="study_program" label="Prodi"/></div><div class="form-row"><x-field name="username" label="Username" required/><x-field name="phone" label="Telepon"/></div><x-field name="email" label="Email" type="email" required/><x-field name="password" label="Kata sandi" type="password" required hint="Min. 8 karakter, huruf & angka."/></div>
+<div class="modal-foot"><button type="button" class="btn btn-outline" data-close>Batal</button><button class="btn btn-primary">Tambah</button></div></form></div></div>
+@endsection

@@ -1,0 +1,115 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="DFD Level 1 Proses 2.0 Ã¢â‚¬â€ Pengelolaan &amp; Verifikasi Kampus" id="eventra">
+    <mxGraphModel dx="1000" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1640" pageHeight="748" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="DFD Level 1 Proses 0.1 â€” Pendaftaran dan Verifikasi Kampus" style="text;html=1;align=center;verticalAlign=middle;fontStyle=1;fontSize=16;fontColor=#1E1B4B;" vertex="1" parent="1">
+          <mxGeometry x="0" y="6" width="1640" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="SA" value="Super Admin" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#E0F2FE;strokeColor=#0369A1;fontColor=#1E1B4B;fontSize=12;strokeWidth=1.5;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="40.0" y="288.0" width="190.0" height="90.0" as="geometry" />
+        </mxCell>
+        <mxCell id="AK" value="Admin Kampus" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#E0F2FE;strokeColor=#0369A1;fontColor=#1E1B4B;fontSize=12;strokeWidth=1.5;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="40.0" y="418.0" width="190.0" height="90.0" as="geometry" />
+        </mxCell>
+        <mxCell id="P2.1" value="0.1.6&lt;br&gt;Registrasi Kampus&lt;br&gt;&amp;amp; Unggah Dokumen" style="ellipse;html=1;whiteSpace=wrap;fillColor=#EEF2FF;strokeColor=#4338CA;fontColor=#1E1B4B;fontSize=11;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="595.0" y="108.0" width="250.0" height="100.0" as="geometry" />
+        </mxCell>
+        <mxCell id="P2.2" value="0.1.7&lt;br&gt;Tinjau &amp;amp; Verifikasi&lt;br&gt;Kampus" style="ellipse;html=1;whiteSpace=wrap;fillColor=#EEF2FF;strokeColor=#4338CA;fontColor=#1E1B4B;fontSize=11;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="595.0" y="283.0" width="250.0" height="100.0" as="geometry" />
+        </mxCell>
+        <mxCell id="P2.3" value="0.1.8&lt;br&gt;Kelola Profil&lt;br&gt;Kampus" style="ellipse;html=1;whiteSpace=wrap;fillColor=#EEF2FF;strokeColor=#4338CA;fontColor=#1E1B4B;fontSize=11;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="595.0" y="458.0" width="250.0" height="100.0" as="geometry" />
+        </mxCell>
+        <mxCell id="D1" value="D1  |  users" style="shape=partialRectangle;whiteSpace=wrap;html=1;left=0;right=0;fillColor=#FEF3C7;strokeColor=#B45309;strokeWidth=1.5;fontColor=#1E1B4B;fontSize=11;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1330.0" y="222.5" width="240.0" height="46.0" as="geometry" />
+        </mxCell>
+        <mxCell id="D8" value="D8  |  notifications" style="shape=partialRectangle;whiteSpace=wrap;html=1;left=0;right=0;fillColor=#FEF3C7;strokeColor=#B45309;strokeWidth=1.5;fontColor=#1E1B4B;fontSize=11;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1330.0" y="312.5" width="240.0" height="46.0" as="geometry" />
+        </mxCell>
+        <mxCell id="D2" value="D2  |  campuses" style="shape=partialRectangle;whiteSpace=wrap;html=1;left=0;right=0;fillColor=#FEF3C7;strokeColor=#B45309;strokeWidth=1.5;fontColor=#1E1B4B;fontSize=11;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1330.0" y="402.5" width="240.0" height="46.0" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="data kampus + dokumen identitas" style="endArrow=classic;startArrow=none;html=1;rounded=0;strokeColor=#334155;strokeWidth=1.5;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="221.3" y="418.0" as="sourcePoint" />
+            <mxPoint x="643.9" y="197.7" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3" value="keputusan setujui / tolak + alasan" style="endArrow=classic;startArrow=none;html=1;rounded=0;strokeColor=#334155;strokeWidth=1.5;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="230.0" y="350.0" as="sourcePoint" />
+            <mxPoint x="595.0" y="350.0" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4" value="daftar &amp;amp; detail kampus" style="endArrow=classic;startArrow=none;html=1;rounded=0;strokeColor=#334155;strokeWidth=1.5;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="595.0" y="316.0" as="sourcePoint" />
+            <mxPoint x="230.0" y="316.0" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" value="perubahan profil" style="endArrow=classic;startArrow=none;html=1;rounded=0;strokeColor=#334155;strokeWidth=1.5;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="231.3" y="453.4" as="sourcePoint" />
+            <mxPoint x="598.6" y="481.6" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" value="profil kampus" style="endArrow=classic;startArrow=none;html=1;rounded=0;strokeColor=#334155;strokeWidth=1.5;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="595.9" y="515.5" as="sourcePoint" />
+            <mxPoint x="228.7" y="487.3" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" value="kampus (pending)" style="endArrow=classic;startArrow=none;html=1;rounded=0;strokeColor=#334155;strokeWidth=1.5;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="812.2" y="191.8" as="sourcePoint" />
+            <mxPoint x="1387.2" y="402.5" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8" value="akun admin (nonaktif)" style="endArrow=classic;startArrow=none;html=1;rounded=0;strokeColor=#334155;strokeWidth=1.5;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="839.7" y="172.4" as="sourcePoint" />
+            <mxPoint x="1330.0" y="231.1" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9" value="data kampus" style="endArrow=classic;startArrow=none;html=1;rounded=0;strokeColor=#334155;strokeWidth=1.5;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1327.9" y="427.2" as="sourcePoint" />
+            <mxPoint x="837.0" y="365.0" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e10" value="status &amp;amp; alasan" style="endArrow=classic;startArrow=none;html=1;rounded=0;strokeColor=#334155;strokeWidth=1.5;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="841.3" y="331.2" as="sourcePoint" />
+            <mxPoint x="1332.1" y="393.4" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e11" value="aktivasi akun admin" style="endArrow=classic;startArrow=none;html=1;rounded=0;strokeColor=#334155;strokeWidth=1.5;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="839.7" y="318.6" as="sourcePoint" />
+            <mxPoint x="1330.0" y="259.9" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e12" value="notifikasi hasil verifikasi" style="endArrow=classic;startArrow=none;html=1;rounded=0;strokeColor=#334155;strokeWidth=1.5;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="845.0" y="333.4" as="sourcePoint" />
+            <mxPoint x="1330.0" y="335.1" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e13" value="profil" style="endArrow=classic;startArrow=none;html=1;rounded=0;strokeColor=#334155;strokeWidth=1.5;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1331.9" y="456.0" as="sourcePoint" />
+            <mxPoint x="842.2" y="511.3" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e14" value="profil baru" style="endArrow=classic;startArrow=none;html=1;rounded=0;strokeColor=#334155;strokeWidth=1.5;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="838.4" y="477.5" as="sourcePoint" />
+            <mxPoint x="1328.1" y="422.2" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

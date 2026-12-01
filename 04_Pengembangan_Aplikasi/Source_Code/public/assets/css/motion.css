@@ -1,0 +1,437 @@
+:root {
+  --mo-ease: cubic-bezier(.2, .75, .25, 1);
+  --mo-duration: 760ms;
+}
+
+body.home-page .mo-motion-section.reveal-item,
+body.home-page .mo-motion-section.reveal-item.is-visible {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+.mo-pending {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition: opacity var(--mo-duration) var(--mo-ease), transform var(--mo-duration) var(--mo-ease);
+  transition-delay: var(--mo-delay, 0ms);
+}
+
+.mo-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition: opacity var(--mo-duration) var(--mo-ease), transform var(--mo-duration) var(--mo-ease);
+  transition-delay: var(--mo-delay, 0ms);
+}
+
+.mo-animating {
+  will-change: transform, opacity, clip-path;
+}
+
+body.home-page .mo-pending.reveal-item,
+body.home-page .mo-pending.reveal-item.is-visible {
+  opacity: 0 !important;
+  transform: translate3d(0, 28px, 0) !important;
+  transition: opacity var(--mo-duration) var(--mo-ease), transform var(--mo-duration) var(--mo-ease) !important;
+  transition-delay: var(--mo-delay, 0ms) !important;
+}
+
+body.home-page .mo-visible.reveal-item,
+body.home-page .mo-visible.reveal-item.is-visible {
+  opacity: 1;
+  transform: none;
+  transition: opacity var(--mo-duration) var(--mo-ease), transform var(--mo-duration) var(--mo-ease) !important;
+  transition-delay: var(--mo-delay, 0ms) !important;
+}
+
+.mo-mask-heading .mo-mask-line {
+  display: block;
+  overflow: hidden;
+}
+
+.mo-mask-heading .mo-mask-line > span {
+  display: inline-block;
+  transform: translate3d(0, 0, 0);
+  transition: transform var(--mo-duration) var(--mo-ease), opacity var(--mo-duration) var(--mo-ease);
+  transition-delay: var(--mo-delay, 0ms);
+}
+
+.mo-mask-heading.mo-pending .mo-mask-line > span {
+  opacity: 0;
+  transform: translate3d(0, 115%, 0);
+}
+
+.mo-mask-heading.mo-visible .mo-mask-line > span {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.mo-mask-heading .mo-mask-line:nth-child(2) > span {
+  transition-delay: calc(var(--mo-delay, 0ms) + 100ms);
+}
+
+.mo-mask-heading.mo-animating .mo-mask-line > span {
+  will-change: transform, opacity;
+}
+
+.mo-category-carousel {
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+}
+
+body.home-page .mo-category-carousel .cat-card {
+  transition: transform var(--mo-duration) var(--mo-ease), opacity var(--mo-duration) var(--mo-ease);
+}
+
+body.home-page .mo-category-carousel .cat-card.mo-pending {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0) scale(.985);
+}
+
+body.home-page .mo-category-carousel .cat-card.mo-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+body.home-page .mo-category-carousel .cat-card .cat-photo {
+  clip-path: inset(0);
+  transform: translate3d(0, var(--mo-parallax, 0px), 0) scale(var(--mo-image-scale, 1));
+  transition: clip-path var(--mo-duration) var(--mo-ease), transform 650ms var(--mo-ease), opacity 400ms var(--mo-ease);
+}
+
+body.home-page .mo-category-carousel .cat-card.mo-pending .cat-photo {
+  clip-path: inset(100% 0 0);
+  transform: translate3d(0, var(--mo-parallax, 0px), 0) scale(1.15);
+}
+
+body.home-page .mo-category-carousel .cat-card.mo-visible .cat-photo {
+  clip-path: inset(0);
+  transform: translate3d(0, var(--mo-parallax, 0px), 0) scale(var(--mo-image-scale, 1));
+}
+
+body.home-page .mo-category-carousel .cat-card.mo-animating .cat-photo,
+body.home-page .mo-event-grid .event-card.mo-animating .poster {
+  will-change: transform, clip-path;
+}
+
+.mo-cat-glow {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.mo-cat-glow::before {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--primary-soft), transparent 72%);
+  content: "";
+  opacity: 0;
+  transform: translate3d(calc(-50% + var(--mo-x, 0px)), calc(-50% + var(--mo-y, 0px)), 0);
+  transition: opacity 240ms var(--mo-ease);
+}
+
+.mo-cat-glow.mo-animating::before {
+  will-change: transform;
+}
+
+.mo-cat-arrow {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 2;
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border: 1px solid var(--cyan);
+  border-radius: 50%;
+  background: var(--text);
+  color: var(--bg);
+  opacity: 0;
+  transform: translate3d(0, 5px, 0);
+  box-shadow: 0 0 20px var(--primary-soft);
+  transition: opacity 220ms var(--mo-ease), transform 220ms var(--mo-ease);
+}
+
+body.home-page .mo-category-carousel .cat-content {
+  z-index: 1;
+}
+
+body.home-page .mo-category-carousel .cat-content small {
+  color: var(--text);
+}
+
+body.home-page .mo-category-carousel.mo-engaged .cat-card:not(.mo-focus) {
+  opacity: .55;
+}
+
+body.home-page .mo-category-carousel .cat-card.mo-focus .mo-cat-glow::before {
+  opacity: 1;
+}
+
+body.home-page .mo-category-carousel .cat-card.mo-focus .mo-cat-arrow,
+body.home-page .mo-category-carousel .cat-card:hover .mo-cat-arrow,
+body.home-page .mo-category-carousel .cat-card:focus-visible .mo-cat-arrow {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+body.home-page .mo-category-carousel .cat-card.mo-focus .cat-content .ico,
+body.home-page .mo-category-carousel .cat-card:hover .cat-content .ico,
+body.home-page .mo-category-carousel .cat-card:focus-visible .cat-content .ico {
+  transform: rotate(7deg);
+  transition: transform 280ms var(--mo-ease);
+}
+
+body.home-page .mo-event-grid .event-card.mo-pending {
+  opacity: 0 !important;
+  transform: translate3d(0, 28px, 0) !important;
+  transition: opacity var(--mo-duration) var(--mo-ease), transform var(--mo-duration) var(--mo-ease) !important;
+  transition-delay: var(--mo-delay, 0ms) !important;
+}
+
+body.home-page .mo-event-grid .event-card.mo-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition: opacity var(--mo-duration) var(--mo-ease), transform var(--mo-duration) var(--mo-ease) !important;
+  transition-delay: var(--mo-delay, 0ms) !important;
+}
+
+body.home-page .mo-event-grid .event-card.mo-pending .poster {
+  clip-path: inset(100% 0 0);
+  transform: scale(1.15);
+  transition: clip-path var(--mo-duration) var(--mo-ease), transform 700ms var(--mo-ease);
+  transition-delay: var(--mo-delay, 0ms);
+}
+
+body.home-page .mo-event-grid .event-card.mo-visible .poster {
+  clip-path: inset(0);
+  transform: scale(1);
+  transition: clip-path var(--mo-duration) var(--mo-ease), transform 700ms var(--mo-ease);
+  transition-delay: var(--mo-delay, 0ms);
+}
+
+body.home-page .mo-event-grid .event-card.mo-visible:hover .poster {
+  transform: scale(1.045);
+}
+
+.mo-upcoming-list .list-item.mo-pending {
+  transform: translate3d(-28px, 0, 0);
+}
+
+.mo-upcoming-list .list-item.mo-pending > div:first-child {
+  transform: scale(.82);
+}
+
+.mo-upcoming-list .list-item > div:first-child {
+  transition: transform 500ms var(--mo-ease);
+  transition-delay: calc(var(--mo-delay, 0ms) + 100ms);
+}
+
+.mo-upcoming-list .list-item.mo-animating > div:first-child {
+  will-change: transform;
+}
+
+.mo-upcoming-list .list-item.mo-visible > div:first-child {
+  transform: scale(1);
+}
+
+.mo-dash-mock.reveal-item,
+.mo-dash-mock.reveal-item.is-visible {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+.mo-dash-mock .row.mo-pending {
+  transform: translate3d(0, 20px, 0);
+}
+
+html.mo-enhanced .mo-dash-mock .sw {
+  background: var(--border);
+}
+
+html.mo-enhanced .mo-dash-mock .sw::after {
+  right: auto;
+  left: 3px;
+  transform: translate3d(0, 0, 0);
+  transition: transform 350ms var(--mo-ease);
+}
+
+html.mo-enhanced .mo-dash-mock .sw::before {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--cyan);
+  content: "";
+  opacity: 0;
+  transition: opacity 350ms var(--mo-ease);
+}
+
+html.mo-enhanced .mo-dash-mock .sw.mo-on {
+  background: var(--border);
+}
+
+html.mo-enhanced .mo-dash-mock .sw.mo-on::before {
+  opacity: 1;
+}
+
+html.mo-enhanced .mo-dash-mock .sw.mo-on::after {
+  transform: translate3d(16px, 0, 0);
+}
+
+.mo-dash-mock .dash-float b,
+.mo-stats-grid .val {
+  font-variant-numeric: tabular-nums;
+}
+
+.mo-feature-grid .home-feature-card.mo-pending .ico {
+  transform: scale(.76) rotate(-7deg);
+}
+
+.mo-feature-grid .home-feature-card .ico {
+  transition: transform 600ms var(--mo-ease);
+  transition-delay: calc(var(--mo-delay, 0ms) + 80ms);
+}
+
+.mo-feature-grid .home-feature-card.mo-visible .ico {
+  transform: scale(1) rotate(0);
+}
+
+.mo-feature-grid .home-feature-card.mo-animating .ico {
+  will-change: transform;
+}
+
+.mo-cta-band .mo-visible .btn {
+  animation: mo-button-pop 680ms var(--mo-ease) both;
+  animation-delay: 80ms;
+}
+
+.mo-cta-band .btn.mo-animating {
+  will-change: transform;
+}
+
+.mo-cta-band .mo-visible .btn:nth-child(2) {
+  animation-delay: 180ms;
+}
+
+@keyframes mo-button-pop {
+  0% { transform: translate3d(0, 12px, 0) scale(.94); }
+  72% { transform: translate3d(0, -3px, 0) scale(1.035); }
+  100% { transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body.home-page .mo-category-carousel .cat-card:hover,
+  body.home-page .mo-category-carousel .cat-card:focus-visible,
+  body.home-page .mo-category-carousel .cat-card.mo-focus {
+    transform: translate3d(0, -8px, 0);
+    box-shadow: var(--sh-md);
+  }
+
+  body.home-page .mo-category-carousel .cat-card:hover .cat-photo,
+  body.home-page .mo-category-carousel .cat-card:focus-visible .cat-photo,
+  body.home-page .mo-category-carousel .cat-card.mo-focus .cat-photo {
+    --mo-image-scale: 1.06;
+  }
+}
+
+@media (max-width: 700px) {
+  .mo-category-carousel {
+    display: flex;
+    gap: 16px;
+    margin-inline: -8px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 8px 8px 18px;
+    scroll-padding-inline: 8px;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+
+  .mo-category-carousel::-webkit-scrollbar {
+    display: none;
+  }
+
+  body.home-page .mo-category-carousel > .cat-card {
+    flex: 0 0 min(78vw, 300px);
+    scroll-snap-align: center;
+    transform: scale(.985);
+  }
+
+  body.home-page .mo-category-carousel > .cat-card.mo-is-active {
+    transform: scale(1.02);
+  }
+
+  .mo-cat-arrow {
+    display: none;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  body.home-page .mo-category-carousel.mo-engaged .cat-card:not(.mo-focus) {
+    opacity: 1;
+  }
+
+  body.home-page .mo-category-carousel .cat-card:hover:not(.mo-is-active) {
+    transform: scale(.985);
+    box-shadow: var(--sh-sm);
+  }
+
+  body.home-page .mo-category-carousel .cat-card.mo-is-active:hover {
+    transform: scale(1.02);
+  }
+
+  body.home-page .mo-category-carousel .cat-card:hover {
+    box-shadow: var(--sh-sm);
+  }
+
+  body.home-page .mo-category-carousel .cat-card:hover .cat-content .ico {
+    transform: none;
+  }
+
+  body.home-page .mo-category-carousel .cat-card:hover .cat-photo {
+    --mo-image-scale: 1;
+    opacity: .54;
+  }
+
+  .mo-cat-glow {
+    display: none;
+  }
+
+  .mo-cat-arrow {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mo-pending,
+  .mo-visible,
+  .mo-animating,
+  .mo-mask-heading .mo-mask-line > span,
+  .mo-cat-glow::before,
+  .mo-cat-arrow,
+  .mo-category-carousel .cat-card,
+  .mo-category-carousel .cat-photo,
+  .mo-event-grid .poster,
+  .mo-upcoming-list .list-item,
+  .mo-upcoming-list .list-item > div:first-child,
+  .mo-dash-mock .row,
+  .mo-dash-mock .sw,
+  .mo-dash-mock .sw::after,
+  .mo-feature-grid .home-feature-card .ico,
+  .mo-cta-band .btn {
+    animation: none !important;
+    clip-path: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    will-change: auto !important;
+  }
+}

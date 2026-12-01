@@ -1,0 +1,121 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Activity Diagram â€” Pendaftaran Event oleh Mahasiswa" id="eventra">
+    <mxGraphModel dx="1000" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="780" pageHeight="1048" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Activity Diagram â€” Pendaftaran Event oleh Mahasiswa" style="text;html=1;align=center;verticalAlign=middle;fontStyle=1;fontSize=16;fontColor=#1E1B4B;" vertex="1" parent="1">
+          <mxGeometry x="0" y="6" width="780" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="lane0" value="Mahasiswa" style="swimlane;html=1;whiteSpace=wrap;startSize=28;fillColor=#FFFFFF;strokeColor=#4338CA;fontColor=#1E1B4B;fontSize=12;fontStyle=1;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="0.0" y="48.0" width="320.0" height="1000.0" as="geometry" />
+        </mxCell>
+        <mxCell id="lane1" value="Sistem EVENTRA" style="swimlane;html=1;whiteSpace=wrap;startSize=28;fillColor=#F8FAFF;strokeColor=#4338CA;fontColor=#1E1B4B;fontSize=12;fontStyle=1;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="320.0" y="48.0" width="460.0" height="1000.0" as="geometry" />
+        </mxCell>
+        <mxCell id="s" value="" style="ellipse;html=1;fillColor=#1E1B4B;strokeColor=#1E1B4B;" vertex="1" parent="1">
+          <mxGeometry x="148.0" y="106.0" width="24.0" height="24.0" as="geometry" />
+        </mxCell>
+        <mxCell id="a1" value="Membuka Detail Event dan menekan Daftar Event" style="rounded=1;arcSize=13;html=1;whiteSpace=wrap;fillColor=#EEF2FF;strokeColor=#4338CA;fontColor=#1E1B4B;fontSize=10.5;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="62.0" y="189.0" width="196.0" height="58.0" as="geometry" />
+        </mxCell>
+        <mxCell id="d1" value="Event published, satu kampus, belum lewat batas daftar?" style="rhombus;html=1;whiteSpace=wrap;fillColor=#FEF3C7;strokeColor=#B45309;fontColor=#1E1B4B;fontSize=10;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="415.0" y="269.0" width="270.0" height="98.0" as="geometry" />
+        </mxCell>
+        <mxCell id="d2" value="Belum terdaftar aktif? (cek ganda)" style="rhombus;html=1;whiteSpace=wrap;fillColor=#FEF3C7;strokeColor=#B45309;fontColor=#1E1B4B;fontSize=10;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="425.0" y="372.0" width="250.0" height="92.0" as="geometry" />
+        </mxCell>
+        <mxCell id="d3" value="Kuota tersedia? (transaksi + kunci baris event)" style="rhombus;html=1;whiteSpace=wrap;fillColor=#FEF3C7;strokeColor=#B45309;fontColor=#1E1B4B;fontSize=10;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="415.0" y="469.0" width="270.0" height="98.0" as="geometry" />
+        </mxCell>
+        <mxCell id="a2" value="Buat/aktifkan registrasi: ticket_code unik, status registered (menunggu bila perlu persetujuan)" style="rounded=1;arcSize=10;html=1;whiteSpace=wrap;fillColor=#EEF2FF;strokeColor=#4338CA;fontColor=#1E1B4B;fontSize=10.5;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="415.0" y="580.0" width="270.0" height="76.0" as="geometry" />
+        </mxCell>
+        <mxCell id="a3" value="Kirim notifikasi ke mahasiswa dan Admin Kampus" style="rounded=1;arcSize=13;html=1;whiteSpace=wrap;fillColor=#EEF2FF;strokeColor=#4338CA;fontColor=#1E1B4B;fontSize=10.5;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="425.0" y="689.0" width="250.0" height="58.0" as="geometry" />
+        </mxCell>
+        <mxCell id="a4" value="Menerima tiket digital dan status pendaftaran" style="rounded=1;arcSize=13;html=1;whiteSpace=wrap;fillColor=#EEF2FF;strokeColor=#4338CA;fontColor=#1E1B4B;fontSize=10.5;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="62.0" y="788.0" width="196.0" height="60.0" as="geometry" />
+        </mxCell>
+        <mxCell id="e" value="" style="ellipse;html=1;shape=doubleEllipse;fillColor=#FFFFFF;strokeColor=#1E1B4B;strokeWidth=2;aspect=fixed;" vertex="1" parent="1">
+          <mxGeometry x="146.0" y="904.0" width="28.0" height="28.0" as="geometry" />
+        </mxCell>
+        <mxCell id="x" value="Menerima pesan penolakan (tidak memenuhi syarat / ganda / kuota penuh)" style="rounded=1;arcSize=10;html=1;whiteSpace=wrap;fillColor=#EEF2FF;strokeColor=#4338CA;fontColor=#1E1B4B;fontSize=10.5;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="62.0" y="480.0" width="196.0" height="76.0" as="geometry" />
+        </mxCell>
+        <mxCell id="e2_ellipse" value="" style="ellipse;html=1;shape=doubleEllipse;fillColor=#FFFFFF;strokeColor=#1E1B4B;strokeWidth=2;aspect=fixed;" vertex="1" parent="1">
+          <mxGeometry x="146.0" y="604.0" width="28.0" height="28.0" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="" style="endArrow=classic;startArrow=none;html=1;rounded=0;strokeColor=#334155;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="s" target="a1">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3" value="" style="endArrow=classic;startArrow=none;html=1;rounded=0;strokeColor=#334155;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="a1" target="d1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="550.0" y="218.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4" value="Ya" style="endArrow=classic;startArrow=none;html=1;rounded=0;strokeColor=#334155;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="d1" target="d2">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" value="Ya" style="endArrow=classic;startArrow=none;html=1;rounded=0;strokeColor=#334155;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="d2" target="d3">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" value="Ya" style="endArrow=classic;startArrow=none;html=1;rounded=0;strokeColor=#334155;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="d3" target="a2">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" value="" style="endArrow=classic;startArrow=none;html=1;rounded=0;strokeColor=#334155;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="a2" target="a3">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8" value="" style="endArrow=classic;startArrow=none;html=1;rounded=0;strokeColor=#334155;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="a3" target="a4">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="160.0" y="718.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9" value="" style="endArrow=classic;startArrow=none;html=1;rounded=0;strokeColor=#334155;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="a4" target="e">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e10" value="" style="endArrow=classic;startArrow=none;html=1;rounded=0;strokeColor=#334155;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="x" target="e2">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e11" value="Tidak" style="endArrow=classic;startArrow=none;html=1;rounded=0;strokeColor=#334155;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="d1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="258.0" y="539.3" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="330.0" y="318.0" />
+              <mxPoint x="330.0" y="539.3" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e12" value="Tidak" style="endArrow=classic;startArrow=none;html=1;rounded=0;strokeColor=#334155;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="d2">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="258.0" y="539.3" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="330.0" y="418.0" />
+              <mxPoint x="330.0" y="539.3" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e13" value="Tidak" style="endArrow=classic;startArrow=none;html=1;rounded=0;strokeColor=#334155;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="d3">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="258.0" y="539.3" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="330.0" y="518.0" />
+              <mxPoint x="330.0" y="539.3" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

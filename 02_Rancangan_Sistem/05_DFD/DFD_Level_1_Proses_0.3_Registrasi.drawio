@@ -1,0 +1,142 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="DFD Level 1 Proses 4.0 â€” Pendaftaran Event &amp; Peserta" id="eventra">
+    <mxGraphModel dx="1000" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1640" pageHeight="848" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="DFD Level 1 Proses 0.3 — Pendaftaran Event dan Peserta" style="text;html=1;align=center;verticalAlign=middle;fontStyle=1;fontSize=16;fontColor=#1E1B4B;" vertex="1" parent="1">
+          <mxGeometry x="0" y="6" width="1640" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="MH" value="Mahasiswa" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#E0F2FE;strokeColor=#0369A1;fontColor=#1E1B4B;fontSize=12;strokeWidth=1.5;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="40.0" y="288.0" width="190.0" height="90.0" as="geometry" />
+        </mxCell>
+        <mxCell id="AK" value="Admin Kampus" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#E0F2FE;strokeColor=#0369A1;fontColor=#1E1B4B;fontSize=12;strokeWidth=1.5;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="40.0" y="463.0" width="190.0" height="90.0" as="geometry" />
+        </mxCell>
+        <mxCell id="P4.1" value="0.3.1&lt;br&gt;Daftar Event&lt;br&gt;(cek kuota &amp;amp; ganda)" style="ellipse;html=1;whiteSpace=wrap;fillColor=#EEF2FF;strokeColor=#4338CA;fontColor=#1E1B4B;fontSize=11;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="595.0" y="108.0" width="250.0" height="100.0" as="geometry" />
+        </mxCell>
+        <mxCell id="P4.2" value="0.3.2&lt;br&gt;Batalkan&lt;br&gt;Pendaftaran" style="ellipse;html=1;whiteSpace=wrap;fillColor=#EEF2FF;strokeColor=#4338CA;fontColor=#1E1B4B;fontSize=11;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="595.0" y="283.0" width="250.0" height="100.0" as="geometry" />
+        </mxCell>
+        <mxCell id="P4.3" value="0.3.3&lt;br&gt;Kelola Peserta&lt;br&gt;Event" style="ellipse;html=1;whiteSpace=wrap;fillColor=#EEF2FF;strokeColor=#4338CA;fontColor=#1E1B4B;fontSize=11;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="595.0" y="458.0" width="250.0" height="100.0" as="geometry" />
+        </mxCell>
+        <mxCell id="P4.4" value="0.3.4&lt;br&gt;Tiket Digital &amp;amp;&lt;br&gt;Riwayat" style="ellipse;html=1;whiteSpace=wrap;fillColor=#EEF2FF;strokeColor=#4338CA;fontColor=#1E1B4B;fontSize=11;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="595.0" y="633.0" width="250.0" height="100.0" as="geometry" />
+        </mxCell>
+        <mxCell id="D8" value="D8  |  notifications" style="shape=partialRectangle;whiteSpace=wrap;html=1;left=0;right=0;fillColor=#FEF3C7;strokeColor=#B45309;strokeWidth=1.5;fontColor=#1E1B4B;fontSize=11;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1330.0" y="310.0" width="240.0" height="46.0" as="geometry" />
+        </mxCell>
+        <mxCell id="D4" value="D4  |  events" style="shape=partialRectangle;whiteSpace=wrap;html=1;left=0;right=0;fillColor=#FEF3C7;strokeColor=#B45309;strokeWidth=1.5;fontColor=#1E1B4B;fontSize=11;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1330.0" y="400.0" width="240.0" height="46.0" as="geometry" />
+        </mxCell>
+        <mxCell id="D5" value="D5  |  event_registrations" style="shape=partialRectangle;whiteSpace=wrap;html=1;left=0;right=0;fillColor=#FEF3C7;strokeColor=#B45309;strokeWidth=1.5;fontColor=#1E1B4B;fontSize=11;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1330.0" y="490.0" width="240.0" height="46.0" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="permintaan daftar event" style="endArrow=classic;startArrow=none;html=1;rounded=0;strokeColor=#334155;strokeWidth=1.5;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="225.1" y="288.3" as="sourcePoint" />
+            <mxPoint x="615.0" y="171.7" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3" value="status pendaftaran" style="endArrow=classic;startArrow=none;html=1;rounded=0;strokeColor=#334155;strokeWidth=1.5;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="624.8" y="204.2" as="sourcePoint" />
+            <mxPoint x="234.9" y="320.9" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4" value="permintaan batal" style="endArrow=classic;startArrow=none;html=1;rounded=0;strokeColor=#334155;strokeWidth=1.5;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="230.0" y="333.0" as="sourcePoint" />
+            <mxPoint x="595.0" y="333.0" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" value="tiket &amp;amp; riwayat" style="endArrow=classic;startArrow=none;html=1;rounded=0;strokeColor=#334155;strokeWidth=1.5;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="650.5" y="641.4" as="sourcePoint" />
+            <mxPoint x="210.2" y="378.0" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" value="setujui / tolak / hadir" style="endArrow=classic;startArrow=none;html=1;rounded=0;strokeColor=#334155;strokeWidth=1.5;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="230.0" y="491.0" as="sourcePoint" />
+            <mxPoint x="595.0" y="491.0" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" value="daftar peserta (CSV)" style="endArrow=classic;startArrow=none;html=1;rounded=0;strokeColor=#334155;strokeWidth=1.5;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="595.0" y="525.0" as="sourcePoint" />
+            <mxPoint x="230.0" y="525.0" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8" value="kuota &amp;amp; batas daftar" style="endArrow=classic;startArrow=none;html=1;rounded=0;strokeColor=#334155;strokeWidth=1.5;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1386.6" y="400.0" as="sourcePoint" />
+            <mxPoint x="812.6" y="191.6" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9" value="pendaftaran + kode tiket" style="endArrow=classic;startArrow=none;html=1;rounded=0;strokeColor=#334155;strokeWidth=1.5;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="792.0" y="211.9" as="sourcePoint" />
+            <mxPoint x="1395.3" y="505.3" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e10" value="cek ganda" style="endArrow=classic;startArrow=none;html=1;rounded=0;strokeColor=#334155;strokeWidth=1.5;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1410.1" y="474.7" as="sourcePoint" />
+            <mxPoint x="806.8" y="181.3" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e11" value="notifikasi" style="endArrow=classic;startArrow=none;html=1;rounded=0;strokeColor=#334155;strokeWidth=1.5;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="827.2" y="183.7" as="sourcePoint" />
+            <mxPoint x="1354.1" y="310.0" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e12" value="waktu mulai event" style="endArrow=classic;startArrow=none;html=1;rounded=0;strokeColor=#334155;strokeWidth=1.5;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1330.0" y="408.2" as="sourcePoint" />
+            <mxPoint x="839.5" y="347.7" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e13" value="status cancelled" style="endArrow=classic;startArrow=none;html=1;rounded=0;strokeColor=#334155;strokeWidth=1.5;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="826.4" y="359.2" as="sourcePoint" />
+            <mxPoint x="1356.7" y="490.0" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e14" value="data peserta" style="endArrow=classic;startArrow=none;html=1;rounded=0;strokeColor=#334155;strokeWidth=1.5;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1329.9" y="529.2" as="sourcePoint" />
+            <mxPoint x="844.9" y="525.9" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e15" value="status peserta" style="endArrow=classic;startArrow=none;html=1;rounded=0;strokeColor=#334155;strokeWidth=1.5;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="845.1" y="491.9" as="sourcePoint" />
+            <mxPoint x="1330.1" y="495.2" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e16" value="notifikasi keputusan" style="endArrow=classic;startArrow=none;html=1;rounded=0;strokeColor=#334155;strokeWidth=1.5;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="827.2" y="482.3" as="sourcePoint" />
+            <mxPoint x="1354.1" y="356.0" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e17" value="pendaftaran" style="endArrow=classic;startArrow=none;html=1;rounded=0;strokeColor=#334155;strokeWidth=1.5;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1351.2" y="536.0" as="sourcePoint" />
+            <mxPoint x="828.0" y="657.8" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e18" value="data event" style="endArrow=classic;startArrow=none;html=1;rounded=0;strokeColor=#334155;strokeWidth=1.5;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1385.4" y="446.0" as="sourcePoint" />
+            <mxPoint x="813.4" y="649.8" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

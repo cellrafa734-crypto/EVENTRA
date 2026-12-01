@@ -1,0 +1,13 @@
+@extends('layouts.dashboard')
+@section('title','Laporan Global')
+@section('content')
+<div class="page-head"><div><h1>Laporan Keseluruhan</h1><p>Statistik event, mahasiswa, dan pendaftaran seluruh kampus.</p></div><a class="btn btn-outline" href="{{ route('super.reports.export', request()->query()) }}"><i class="bi bi-download"></i> Unduh CSV</a></div>
+<form class="card card-body filter-bar mb-3" method="get"><div class="form-group"><label class="form-label">Dari tanggal event</label><input class="form-control" type="date" name="from" value="{{ request('from') }}"></div><div class="form-group"><label class="form-label">Sampai</label><input class="form-control" type="date" name="to" value="{{ request('to') }}"></div><button class="btn btn-primary">Terapkan</button><a class="btn btn-outline" href="{{ route('super.reports.index') }}">Reset</a></form>
+<div class="grid g4 mb-3">@foreach([['bi-building','Kampus aktif',$totals['campuses'],''],['bi-calendar-event','Event',$totals['events'],'ico-coral'],['bi-mortarboard','Mahasiswa',$totals['students'],'ico-green'],['bi-ticket-perforated','Pendaftaran aktif',$totals['registrations'],'ico-violet']] as [$i,$l,$v,$c])<div class="card stat"><span class="ico {{ $c }}"><i class="bi {{ $i }}"></i></span><div><div class="val">{{ $v }}</div><div class="lbl">{{ $l }}</div></div></div>@endforeach</div>
+<div class="grid g2 mb-3"><div class="card"><div class="card-head"><h3>Event per Kategori</h3></div><div class="card-body"><div class="chart-box"><canvas id="c1"></canvas></div></div></div><div class="card"><div class="card-head"><h3>Event per Status</h3></div><div class="card-body"><div class="chart-box"><canvas id="c2"></canvas></div></div></div></div>
+<div class="card"><div class="card-head"><h3>Rekap per Kampus</h3></div><div class="table-wrap"><table class="table"><thead><tr><th>Kampus</th><th>Kota</th><th>Mahasiswa</th><th>Event</th><th>Fasilitas</th><th>Pendaftaran</th><th>Hadir</th></tr></thead><tbody>
+@forelse($rows as $r)<tr><td class="t-title">{{ $r->name }}</td><td>{{ $r->city }}</td><td>{{ $r->students_count }}</td><td>{{ $r->events_count }}</td><td>{{ $r->facilities_count }}</td><td>{{ $r->registrations_total }}</td><td>{{ $r->attended_total }}</td></tr>@empty<tr><td colspan="7"><x-empty text="Belum ada data."/></td></tr>@endforelse</tbody></table></div></div>
+@endsection
+@push('scripts')<script src="{{ asset('assets/vendor/chart.umd.js') }}"></script><script>
+eventraChart('c1','bar',@json($byCategory->keys()),[{label:'Event',data:@json($byCategory->values())}]);
+eventraChart('c2','doughnut',@json($byStatus->keys()),[{data:@json($byStatus->values())}]);</script>@endpush

@@ -1,0 +1,36 @@
+﻿# EVENTRA RPL2 submission: sensitive local configuration
+**/.env
+**/.env.*
+!**/.env.example
+**/auth.json
+**/*.pem
+**/*.key
+**/*.p12
+**/*.pfx
+
+# Local database files and SQL dumps; keep migrations and schema documents
+**/database/*.sql
+**/database/*.sqlite
+**/database/*.sqlite-*
+**/database/*.db
+
+# Dependencies and generated frontend output
+**/vendor/
+**/node_modules/
+**/public/build/
+**/public/hot
+
+# Laravel runtime files and local test cache
+**/storage/logs/*
+**/storage/framework/cache/*
+**/storage/framework/sessions/*
+**/storage/framework/testing/*
+**/storage/framework/views/*
+**/storage/app/*
+**/bootstrap/cache/*.php
+**/.phpunit.result.cache
+
+# Editor and operating-system clutter
+**/.DS_Store
+**/Thumbs.db
+**/desktop.ini
