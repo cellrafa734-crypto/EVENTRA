@@ -4,11 +4,16 @@ namespace Database\Seeders;
 
 use App\Models\EventCategory;
 use Illuminate\Database\Seeder;
+use LogicException;
 
 class CategorySeeder extends Seeder
 {
     public function run(): void
     {
+        if (app()->environment('production')) {
+            throw new LogicException('CategorySeeder is disabled in production. Existing categories were not changed.');
+        }
+
         foreach ([
             ['Seminar', 'seminar', 'bi-mic', 'Seminar, kuliah umum, dan talkshow.'],
             ['Workshop', 'workshop', 'bi-tools', 'Pelatihan praktik dan lokakarya.'],

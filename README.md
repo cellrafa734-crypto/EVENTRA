@@ -3,7 +3,9 @@
 **Kelompok:** ST.Pixel  
 **Anggota:** Tatia Alza (24105111030), Syifaul Amelia (2410511109)
 
-EVENTRA adalah aplikasi web untuk mengelola event dan fasilitas kampus dalam satu sistem multi-kampus. Repository ini menyatukan source aplikasi Laravel dengan dokumentasi tugas besar. Aplikasi belum memiliki URL hosting atau repository GitHub remote yang dicantumkan di dokumentasi final.
+**GitHub:** Tatia Alza (cellrafa734-crypto), Syifaul Amelia (ameliasyifaul55315-beep)
+
+EVENTRA adalah aplikasi web untuk mengelola event dan fasilitas kampus dalam satu sistem multi-kampus. Repository ini menyatukan source aplikasi Laravel dengan dokumentasi tugas besar. Aplikasi belum memiliki URL hosting. Repository GitHub bersama berada di https://github.com/cellrafa734-crypto/EVENTRA.
 
 ## Isi repository
 

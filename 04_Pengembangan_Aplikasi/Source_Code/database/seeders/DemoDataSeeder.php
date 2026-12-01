@@ -11,11 +11,12 @@ use App\Models\FacilitySchedule;
 use App\Models\User;
 use App\Services\NotificationService;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
-/** Data demo realistis (kampus fiktif). Aman dijalankan ulang? Tidak — jalankan pada database kosong (migrate:fresh --seed). */
+/** Demo fixtures for a new, empty local database only. Never seed production. */
 class DemoDataSeeder extends Seeder
 {
     private array $names = ['Aditya Pratama', 'Bunga Lestari', 'Cahyo Nugroho', 'Dewi Anggraini', 'Eko Prasetyo', 'Fitri Handayani', 'Gilang Ramadhan', 'Hana Safitri', 'Indra Wijaya', 'Jasmine Putri', 'Kevin Saputra', 'Lestari Dewi', 'Muhammad Rizky', 'Nadia Azzahra', 'Oka Mahendra', 'Putri Maharani', 'Qori Amelia', 'Rafi Firmansyah', 'Salsabila Nur', 'Tegar Wicaksono'];
@@ -23,6 +24,18 @@ class DemoDataSeeder extends Seeder
 
     public function run(): void
     {
+        if (app()->environment('production')) {
+            throw new \LogicException('Demo data is disabled in production.');
+        }
+
+        $nonDemoUsersExist = User::query()
+            ->where(fn ($query) => $query->where('email', '!=', 'superadmin@eventra.test')->orWhere('role', '!=', 'super_admin'))
+            ->exists();
+
+        if ($nonDemoUsersExist || Campus::query()->exists() || EventCategory::query()->whereNotNull('campus_id')->exists() || Event::query()->exists() || EventRegistration::query()->exists() || Facility::query()->exists() || FacilitySchedule::query()->exists() || DB::table('notifications')->exists()) {
+            throw new \LogicException('DemoDataSeeder requires an empty local application database. No demo rows were written.');
+        }
+
         $this->copyAssets();
         $super = User::where('role', 'super_admin')->first();
         $cats = EventCategory::whereNull('campus_id')->get()->keyBy('slug');

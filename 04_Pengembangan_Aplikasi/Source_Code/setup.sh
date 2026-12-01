@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
-set -e; cd "$(dirname "$0")"
+set -e
+cd "$(dirname "$0")"
+php scripts/assert-local-environment.php
 [ -d vendor ] || composer install
 [ -f .env ] || cp .env.example .env
 php artisan key:generate --force

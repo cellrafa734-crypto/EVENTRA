@@ -17,6 +17,14 @@ return Application::configure(basePath: dirname(__DIR__))
             'active.user' => \App\Http\Middleware\EnsureActiveUser::class,
             'campus.approved' => \App\Http\Middleware\EnsureCampusApproved::class,
         ]);
+
+        $trustedProxies = config('eventra.trusted_proxies', []);
+        if (in_array('*', $trustedProxies, true)) {
+            throw new \InvalidArgumentException('TRUSTED_PROXIES must list explicit proxy IPs or CIDRs; wildcard trust is disabled.');
+        }
+        if ($trustedProxies !== []) {
+            $middleware->trustProxies(at: $trustedProxies);
+        }
         $middleware->web(append: [\App\Http\Middleware\SyncEventStatus::class]);
         $middleware->redirectGuestsTo(fn () => route('login'));
     })

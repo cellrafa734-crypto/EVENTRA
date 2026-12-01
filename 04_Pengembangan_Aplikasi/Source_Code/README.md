@@ -1,38 +1,52 @@
-# EVENTRA — Event Management & Campus Facility Platform
+# EVENTRA — Platform Pengelolaan Event dan Fasilitas Kampus
 
-Sistem informasi pengelolaan kegiatan dan fasilitas pendukung event kampus berbasis web (multi-kampus, tiga peran: Super Admin, Admin Kampus, Mahasiswa).
-Tumpukan: PHP 8.2+, Laravel 12, MySQL, Blade, pola MVC. Tampilan: Strict Dark Theme (tanpa mode terang) dengan design tokens CSS di `public/assets/css/app.css`.
+EVENTRA adalah aplikasi web Laravel untuk mengelola kegiatan dan fasilitas kampus. Sistem menerapkan tiga peran: Super Admin, Admin Kampus, dan Mahasiswa. Teknologi utama: PHP 8.4.1+, Laravel 12, MySQL/MariaDB, Blade, dan Vite.
 
-## Instalasi di Laragon (Windows)
-1. Pasang Laragon (PHP 8.2+, MySQL, Composer). Salin folder `Source_Code` ke `C:\laragon\www\eventra`.
-2. Buka Terminal Laragon pada folder tersebut lalu jalankan:
-   ```
-   composer install
-   copy .env.example .env
-   php artisan key:generate
-   ```
-3. Buat database `eventra` (HeidiSQL atau `mysql -u root -e "CREATE DATABASE eventra CHARACTER SET utf8mb4"`). Pastikan `DB_USERNAME`/`DB_PASSWORD` pada `.env` sesuai (bawaan Laragon: `root`, kosong).
-4. Jalankan migrasi dan data demo, lalu tautan penyimpanan:
-   ```
-   php artisan migrate --seed
-   php artisan storage:link
-   ```
-5. Jalankan: `php artisan serve` (http://127.0.0.1:8000) atau buka `http://eventra.test` melalui Laragon. Untuk status event otomatis, jalankan penjadwal: `php artisan schedule:work` (atau perintah `php artisan eventra:sync-status`; status juga disinkronkan saat halaman diakses).
+## Tim EVENTRA
 
-Alternatif tanpa seeder: impor `Database/eventra_skema.sql` (skema) dan, bila diperlukan, `Database/eventra_data_demo.sql` (data demo).
+- Tatia Alza (NIM: 24105111030) - GitHub: cellrafa734-crypto
+- Syifaul Amelia (NIM: 2410511109) - GitHub: ameliasyifaul55315-beep
 
-## Akun demo (hanya untuk pengembangan; ganti sebelum penggunaan nyata)
-| Peran | Akun | Kata sandi |
-|---|---|---|
-| Super Admin | superadmin@eventra.test (login di `/super-admin/login`) | Eventra123 |
-| Admin Kampus | admin.unad@eventra.test, admin.itc@eventra.test | Eventra123 |
-| Mahasiswa | aditya.pratama@unad.mhs.test | Eventra123 |
+## Menjalankan lokal
 
-## Fitur terimplementasi
-Login tiga peran, registrasi kampus (dokumen identitas privat) dan mahasiswa, lupa password; verifikasi kampus oleh Super Admin; CRUD event, poster, publikasi, pembatalan, status otomatis; pendaftaran dengan pencegahan ganda, kuota, persetujuan opsional, pembatalan (batas 24 jam), tiket digital, ekspor peserta CSV; CRUD fasilitas, penjadwalan dengan deteksi benturan (transaksi + penguncian baris), kalender; laporan dan ekspor CSV; notifikasi dalam aplikasi; isolasi data per kampus.
+Persyaratan: PHP 8.4.1+ dengan `pdo_mysql`, Composer, MySQL/MariaDB, Node.js/npm, dan Git (opsional).
 
-## Catatan jujur dan rencana
-- "QR" pada tiket adalah pola deterministik bergaya QR, **bukan** QR standar yang dapat dipindai. Kehadiran dicatat manual oleh Admin Kampus.
-- E-mail memakai driver `log` secara bawaan (tautan reset password tertulis di `storage/logs`); SMTP nyata belum dikonfigurasi.
-- Berkas PHPUnit (`05_Pengujian_Sistem/Test_Case/phpunit_belum_dijalankan`) **belum pernah dijalankan**. Pengujian yang telah dijalankan adalah Black Box HTTP (96 kasus lulus) dan responsivitas (69 pemeriksaan lulus); lihat `05_Pengujian_Sistem`.
-- Pengujian lintas peramban dan perangkat fisik belum dilakukan.
+1. Salin `.env.example` menjadi `.env`, atur koneksi MySQL lokal, lalu jalankan `composer install`.
+2. Buat database kosong `eventra` dengan charset `utf8mb4`.
+3. Jalankan `php artisan key:generate`.
+4. Untuk schema saja: `php artisan eventra:install`. Untuk data demo lokal pada database aplikasi yang benar-benar baru dan kosong: `php artisan eventra:install --seed-demo`. Installer tidak menghapus tabel; seeder demo menolak database yang sudah berisi data aplikasi.
+5. Jalankan `npm ci`, `npm run build`, lalu `php artisan serve`.
+
+Akun fixture demo yang dibuat seeder hanya untuk lingkungan lokal. Jangan gunakan akun atau password demo untuk production. Tidak ada akun demo production yang disediakan.
+
+## Penggunaan
+
+Pengunjung dapat melihat halaman publik. Pengguna mendaftar dan masuk sesuai alur role. Pendaftaran kampus ditinjau Super Admin; setelah kampus disetujui, Admin Kampus mengelola event dan fasilitas. Mahasiswa dari kampus yang sesuai dapat melihat dan mendaftar event. Dokumen identitas kampus disimpan privat dan hanya diberikan melalui route terotorisasi.
+
+## Peran
+
+- **Super Admin:** meninjau pendaftaran kampus dan mengelola data lintas kampus sesuai otorisasi aplikasi.
+- **Admin Kampus:** mengelola event, pendaftaran peserta, fasilitas, jadwal, dan laporan kampusnya.
+- **Mahasiswa:** melihat event dan menggunakan fitur registrasi yang tersedia untuk kampusnya.
+
+Hak akses rinci diterapkan melalui route middleware dan controller; lihat `routes/web.php` dan `app/Http/Controllers`.
+
+## Teknologi dan aset
+
+Aset frontend dibangun dengan Vite. Perintah build: `npm ci` lalu `npm run build`. Gunakan versi PHP di atas serta ekstensi yang diwajibkan Laravel 12. Konfigurasi koneksi mendukung variabel `DB_*` dan URL koneksi Laravel yang disediakan environment.
+
+## Database dan seed
+
+Buat database terlebih dahulu, lalu `php artisan migrate`. Installer lokal `php artisan eventra:install --seed-demo` hanya menerima database kosong dan tidak memiliki opsi reset `--fresh`. `DatabaseSeeder` dan data demo ditolak dalam production. Jangan menjalankan seeder demo pada database berisi data.
+
+## Deployment
+
+Panduan environment, storage privat/publik, SMTP, cron, permission, document root, dan urutan rilis ada di [`DEPLOYMENT-PRODUCTION.md`](DEPLOYMENT-PRODUCTION.md). Production perlu HTTPS, `APP_DEBUG=false`, `APP_KEY` tetap dan rahasia, MySQL, penyimpanan persisten, cron, serta SMTP untuk reset password. Arahkan document root ke folder `public`.
+
+## Offline/PWA
+
+EVENTRA adalah aplikasi Laravel yang membutuhkan server dan koneksi untuk autentikasi serta data. Saat ini tidak dijanjikan dukungan penuh offline/PWA; halaman dinamis dan tindakan database tidak dapat diandalkan tanpa koneksi.
+
+## Catatan verifikasi
+
+Uji otomatis maupun deployment tidak dijalankan hanya dengan membaca panduan ini. Lihat laporan pengujian di folder pengumpulan untuk hasil dan batas cakupan yang sudah tercatat.
